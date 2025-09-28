@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIPYMEs - Plataforma de Productividad</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <link href="tooplate-inner-peace.css" rel="stylesheet">
+    <style>
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .tab-buttons {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            background-color: #eee;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #007bff; 
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="geometric-bg"></div>
+
+    <header>
+        <nav>
+            <a href="#hero" class="logo">
+                <span class="logo-text"></span>
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                <li><a href="#data-management" class="nav-link">Gestión de Datos</a></li>
+                <li><a href="#features" class="nav-link">Funcionalidades</a></li>
+                <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+                <li><a href="#asistente-virtual" class="nav-link">Asistente Virtual</a></li>
+                <li><a href="#contact" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Fortalece la Productividad de tu MIPYME</h1>
+            <p>Una aplicación diseñada para estandarizar procesos, optimizar insumos y mejorar la gestión de costos.</p>
+            <a href="#about" class="cta-button">Comenzar</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Descripción</h2>
+        <p class="section-subtitle">Dirigido a MIPYMEs en los sectores textil, vestuario, madera y muebles, cuero, alimentos y bebidas.</p>
+        <p class="section-subtitle">La aplicación permite estandarizar procesos productivos (materia prima, peso, tamaño, presentación) y gestionar costos y desperdicios.</p>
+    </section>
+
+    <section id="features">
+        <h2 class="section-title">Funcionalidades Clave</h2>
+        <div class="about-floating-cards">
+            <div class="floating-card">
+                <h3>1. Selección de Sectores y Productos</h3>
+                <p>Configura el sector económico y productos específicos de tu empresa.</p>
+            </div>
+            <div class="floating-card">
+                <h3>2. Registro de Formulaciones</h3>
+                <p>Organiza unidades, cantidades, medidas y tamaños de cada producto.</p>
+            </div>
+            <div class="floating-card">
+                <h3>3. Calculadora de Proporciones</h3>
+                <p>Obtén automáticamente cantidades y proporciones según las dimensiones esperadas.</p>
+            </div>
+            <div class="floating-card">
+                <h3>4. Marketplace</h3>
+                <p>Descarga o comparte moldes, plantillas y formularios. Algunos gratuitos, otros disponibles mediante pago.</p>
+            </div>
+            <div class="floating-card">
+                <h3>5. Asistente Virtual</h3>
+                <p>Recibe sugerencias inteligentes para mejorar la estandarización de tus productos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="marketplace">
+        <h2 class="section-title">Marketplace de Recursos</h2>
+        <p class="section-subtitle">Accede a plantillas, moldes y patrones compartidos por expertos o MIPYMEs.</p>
+        <div class="resource-list">
+            <div class="resource-card">
+                <div class="resource-body">
+                    <h3>Plantilla de Control de Costos</h3>
+                    <p>Archivo descargable en Excel para gestionar insumos y desperdicios.</p>
+                </div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-body">
+                    <h3>Patrones de Ropa</h3>
+                    <p>Moldes estandarizados para el sector textil.</p>
+                </div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-body">
+                    <h3>Formatos de Producción</h3>
+                    <p>Plantillas para controlar materia prima y rendimiento por lote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="data-management">
+        <h2 class="section-title">Gestión de Datos</h2>
+        <p class="section-subtitle">Consulta los datos de tus tablas de Azure SQL.</p>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('Usuarios')">Usuarios</button>
+            <button class="tab-btn" onclick="showTab('Sectores')">Sectores</button>
+            <button class="tab-btn" onclick="showTab('Productos')">Productos</button>
+            <button class="tab-btn" onclick="showTab('Insumos')">Insumos</button>
+            <button class="tab-btn" onclick="showTab('Formulaciones')">Formulaciones</button>
+        </div>
+
+        <div id="tab-content-container">
+            <div class="tab-content active" id="Usuarios">
+                <p>Presiona el botón "Usuarios" para cargar la tabla, o selecciona otra tabla.</p>
+            </div>
+            <div class="tab-content" id="Sectores">
+                <p>Presiona el botón "Sectores" para cargar la tabla.</p>
+            </div>
+            <div class="tab-content" id="Productos">
+                <p>Presiona el botón "Productos" para cargar la tabla.</p>
+            </div>
+            <div class="tab-content" id="Insumos">
+                <p>Presiona el botón "Insumos" para cargar la tabla.</p>
+            </div>
+            <div class="tab-content" id="Formulaciones">
+                <p>Presiona el botón "Formulaciones" para cargar la tabla.</p>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Política de Privacidad</a>
+                <a href="#terms">Términos de Servicio</a>
+                <a href="#support">Soporte</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Plataforma MIPYMEs. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="tooplate-inner-peace-scripts.js"></script>
+</body>
+</html>
+

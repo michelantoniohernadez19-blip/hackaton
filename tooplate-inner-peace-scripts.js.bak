@@ -1,0 +1,108 @@
+// --- FUNCIÓN PRINCIPAL PARA MOSTRAR PESTAÑA Y LLAMAR A LA API ---
+window.showTab = function(tabName) {
+    const tabs = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+
+    // 1. Ocultar todas las pestañas y desactivar todos los botones
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+    });
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // 2. Activar la pestaña y el botón de destino
+    const targetTab = document.getElementById(tabName);
+    if (targetTab) {
+        targetTab.classList.add('active');
+    }
+    buttons.forEach(btn => {
+        // Activa el botón si su onclick tiene la función con el nombre del tab
+        if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`'${tabName}'`)) {
+             btn.classList.add('active');
+        }
+    });
+    
+    // 3. Lógica para LLAMAR a la API si la pestaña es de datos
+    const endpoint = tabName.toLowerCase();
+    
+    // LISTA CORREGIDA Y COMPLETA DE TODAS LAS TABLAS DE TU BASE DE DATOS
+    const dataEndpoints = [
+        'usuarios', 
+        'sectores', 
+        'productos', 
+        'formulaciones', 
+        'insumos', 
+        'formulacion_insumos',
+        'costos_procesos',
+        'marketplace_recursos',
+        'pagos_recursos',
+        'sugerencias_asistente'
+    ];
+    
+    if (dataEndpoints.includes(endpoint)) {
+        cargarDatosAPI(endpoint, targetTab);
+    }
+};
+
+// --- FUNCIÓN ADICIONAL PARA CARGAR DATOS ---
+async function cargarDatosAPI(endpoint, contenedor) {
+    // Usamos el nombre del endpoint (tabla) para la URL de la API
+    const apiURL = `/${endpoint}`;
+    contenedor.innerHTML = '<h2>Cargando datos de ' + endpoint.toUpperCase() + '...</h2>'; // Mensaje de carga
+
+    try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status} - El endpoint ${endpoint.toUpperCase()} no respondió.`);
+        }
+
+        const data = await response.json(); 
+
+        // Pasamos el nombre del tab (tabla) para mostrarlo en el título
+        mostrarDatosEnTabla(data, contenedor, endpoint); 
+
+    } catch (error) {
+        console.error('Error al cargar datos de la API:', error);
+        contenedor.innerHTML = `<h2>❌ Error de Conexión.</h2>
+                                <p>Verifica que tu servidor Node.js esté corriendo en <b>/api</b> y que tu IP esté en el firewall de Azure SQL.</p>
+                                <p>Detalle: ${error.message}</p>`;
+    }
+}
+
+
+// --- FUNCIÓN ADICIONAL PARA MOSTRAR DATOS EN EL HTML (CORREGIDA) ---
+function mostrarDatosEnTabla(data, contenedor, tableName) {
+    if (!data || data.length === 0) {
+        contenedor.innerHTML = `<p>No se encontraron registros en la tabla ${tableName.toUpperCase()}.</p>`;
+        return;
+    }
+
+    // Encabezado usando el nombre de la tabla
+    let htmlContent = `<h3 style="text-transform: uppercase;">Registros de: ${tableName.toUpperCase()}</h3>`;
+    htmlContent += '<table class="data-table"><thead><tr>';
+
+    // Crear encabezados (usa las claves del primer objeto)
+    const headers = Object.keys(data[0]);
+    headers.forEach(header => {
+        htmlContent += `<th>${header.toUpperCase().replace('_', ' ')}</th>`;
+    });
+    htmlContent += '</tr></thead><tbody>';
+
+    // Crear filas de datos
+    data.forEach(row => {
+        htmlContent += '<tr>';
+        headers.forEach(header => {
+            // Manejo de valores nulos o indefinidos
+            const value = row[header] !== null && row[header] !== undefined ? row[header] : '-';
+            htmlContent += `<td>${value}</td>`;
+        });
+        htmlContent += '</tr>';
+    });
+
+    htmlContent += '</tbody></table>';
+    contenedor.innerHTML = htmlContent; // Coloca la tabla en el contenedor de la pestaña
+}
+
+// Nota: Debes asegurarte que las funciones de menú móvil y scroll también estén en este archivo.
